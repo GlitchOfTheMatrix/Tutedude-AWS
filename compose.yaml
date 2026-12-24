@@ -1,0 +1,36 @@
+services:
+  backend:
+    build:
+      context: ./flask-backend
+    image: dayboard-backend:v1
+    container_name: dayboard-backend
+    environment:
+      TASK_DB: /data/tasks.sqlite3
+    volumes:
+      - dayboard-data:/data
+    networks:
+      - dayboard-network
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./express-frontend
+    image: dayboard-frontend:v1
+    container_name: dayboard-frontend
+    environment:
+      PORT: "3000"
+      FLASK_URL: http://backend:5000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - dayboard-network
+    restart: unless-stopped
+
+networks:
+  dayboard-network:
+    driver: bridge
+
+volumes:
+  dayboard-data:
