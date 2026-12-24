@@ -55,6 +55,6 @@ app.use((error, _req, res, next) => {
   next(error);
 });
 
-app.listen(Number(port), "127.0.0.1", () => {
-  console.log(`Dayboard is running at http://127.0.0.1:${port}`);
+app.listen(Number(port), "0.0.0.0", () => {
+  console.log(`Dayboard is running at http://0.0.0.0:${port}`);
 });
