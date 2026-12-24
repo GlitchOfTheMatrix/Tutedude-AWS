@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9fd">
+  <title>Dayboard · Tasks</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a href="/" class="brand"><span class="brand-mark" aria-hidden="true">✓</span>Dayboard</a>
+    <nav aria-label="Task views">
+      <p class="nav-label">Workspace</p>
+      <button class="nav-button" data-view="all" aria-current="page"><span class="nav-icon" aria-hidden="true">☷</span>All tasks <span class="nav-count" id="all-count"></span></button>
+      <button class="nav-button" data-view="today"><span class="nav-icon" aria-hidden="true">☀</span>Today</button>
+      <button class="nav-button" data-view="upcoming"><span class="nav-icon" aria-hidden="true">◷</span>Upcoming</button>
+      <button class="nav-button" data-view="completed"><span class="nav-icon" aria-hidden="true">✓</span>Completed</button>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="workspace">
+      <header class="page-header">
+        <div>
+          <p class="date-line" id="current-date"></p>
+          <h1 id="view-title">All tasks</h1>
+        </div>
+        <button class="button primary" id="add-task" type="button" disabled><span aria-hidden="true">＋</span> New task</button>
+      </header>
+
+      <section class="overview" aria-label="Task completion">
+        <div class="overview-icon" aria-hidden="true">✓</div>
+        <div class="overview-body">
+          <div class="overview-heading">
+            <h2>Board progress</h2>
+            <span id="progress-label">—</span>
+          </div>
+          <progress id="progress" aria-label="Tasks completed" value="0" max="1"></progress>
+          <p id="progress-count">Loading tasks…</p>
+        </div>
+      </section>
+
+      <div id="notice" class="notice" role="alert" hidden>
+        <span id="notice-text"></span>
+        <button class="button secondary" id="retry" type="button">Retry</button>
+      </div>
+      <div id="task-list" aria-busy="true"><p class="empty">Loading tasks…</p></div>
+      <span id="announcement" class="visually-hidden" role="status"></span>
+    </div>
+  </main>
+
+  <dialog id="task-dialog" aria-labelledby="dialog-title">
+    <form id="task-form">
+      <div class="dialog-header">
+        <h2 id="dialog-title">New task</h2>
+        <button class="icon-button" id="close-dialog" type="button" aria-label="Close">×</button>
+      </div>
+      <label for="task-title">Task name</label>
+      <input id="task-title" name="title" type="text" maxlength="120" placeholder="What needs doing?" required autofocus>
+      <div class="form-row">
+        <div>
+          <label for="task-category">Category</label>
+          <select id="task-category" name="category">
+            <option>Work</option>
+            <option>Personal</option>
+            <option>Learning</option>
+          </select>
+        </div>
+        <div>
+          <label for="task-date">Due date <span class="optional">(optional)</span></label>
+          <input id="task-date" name="due_date" type="date">
+        </div>
+      </div>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button class="button danger" id="delete-task" type="button" hidden>Delete task</button>
+        <button class="button secondary" id="cancel-dialog" type="button">Cancel</button>
+        <button class="button primary" id="save-task" type="submit">Add task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="task-template">
+    <li class="task">
+      <input type="checkbox" class="task-check">
+      <button type="button" class="task-title"></button>
+      <span class="category"></span>
+      <span class="due-date"></span>
+    </li>
+  </template>
+</body>
+</html>
