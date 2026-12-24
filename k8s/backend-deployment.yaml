@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dayboard-backend
+  namespace: dayboard
+  labels:
+    app: dayboard
+    component: backend
+
+spec:
+  replicas: 1
+
+  strategy:
+    type: Recreate
+
+  selector:
+    matchLabels:
+      app: dayboard
+      component: backend
+
+  template:
+    metadata:
+      labels:
+        app: dayboard
+        component: backend
+
+    spec:
+      securityContext:
+        fsGroup: 1000
+
+      containers:
+        - name: backend
+          image: ghcr.io/glitchofthematrix/dayboard-backend:v1
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 5000
+
+          env:
+            - name: TASK_DB
+              value: /data/tasks.sqlite3
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+
+          readinessProbe:
+            httpGet:
+              path: /api/tasks
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+
+          livenessProbe:
+            tcpSocket:
+              port: 5000
+            initialDelaySeconds: 15
+            periodSeconds: 20
+            timeoutSeconds: 3
+
+          volumeMounts:
+            - name: backend-storage
+              mountPath: /data
+
+      volumes:
+        - name: backend-storage
+          persistentVolumeClaim:
+            claimName: dayboard-backend-pvc
